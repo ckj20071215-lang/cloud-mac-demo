@@ -1,0 +1,24 @@
+name: Cloud Mac Demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - name: System Info
+        run: |
+          sw_vers
+          uname -a
+          echo "Host: $(hostname)"
+          echo "CPU: $(sysctl -n machdep.cpu.brand_string)"
+          echo "Memory bytes: $(sysctl -n hw.memsize)"
+      - name: Xcode Version
+        run: xcodebuild -version
+      - name: Swift Version
+        run: swift --version
+      - name: Run Swift Code
+        run: |
+          printf 'import Foundation\nprint("Hello from a real cloud Mac")\nfor i in 1...3 { print("line", i) }\n' > hello.swift
+          swift hello.swift
